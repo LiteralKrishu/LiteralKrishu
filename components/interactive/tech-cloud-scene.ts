@@ -56,10 +56,10 @@ export function createTechCloud(host: HTMLDivElement, onCount: (count: number) =
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, .1, 80);
   camera.position.z = 18;
-  scene.add(new THREE.HemisphereLight('#ffffff', '#675078', 2.4));
+  scene.add(new THREE.HemisphereLight('#fff6ea', '#5e5045', 2.4));
   const key = new THREE.DirectionalLight('#ffffff', 3.5);
   key.position.set(-7, 10, 14); scene.add(key);
-  const rim = new THREE.DirectionalLight('#c6b0ff', 2.5);
+  const rim = new THREE.DirectionalLight('#ffd9b0', 2.5);
   rim.position.set(9, 2, -5); scene.add(rim);
   const fill = new THREE.DirectionalLight('#c0ddff', 1);
   fill.position.set(-9, -4, 6); scene.add(fill);

@@ -26,6 +26,25 @@ const SFLC_CERTIFICATE_URL = driveCertificate("1yoBQ9fvF0CEuJCRweWv4tcGmeQOlen_7
 export const PROFILE_DESCRIPTION =
   "Sousnigdho Das specializes in software engineering management, serves as COO at Vedonyx and ODT, and is pursuing a B.Tech in CSE (AI/ML) at Newton School of Technology.";
 
+// Skills toolkit, shown on /arsenal and the home page's About station.
+export const toolkit = [
+  {
+    name: 'Code & Web',
+    detail: 'I use these for most of my web and app work.',
+    items: ['TypeScript', 'Python', 'Next.js / React', 'Streamlit']
+  },
+  {
+    name: 'Applied AI',
+    detail: 'I work on projects where sensor data or model output needs careful human review.',
+    items: ['Multimodal systems', 'Signal-driven safety', 'Human-in-the-loop tools']
+  },
+  {
+    name: 'Product Delivery',
+    detail: 'I help teams choose the next task, assign it clearly, and finish it.',
+    items: ['Planning', 'Clear ownership', 'Cross-functional delivery']
+  }
+];
+
 export interface EvidenceLink {
   label: string;
   url: string;
@@ -426,7 +445,21 @@ function driveCertificate(id: string) {
   return `https://drive.google.com/file/d/${id}/view`;
 }
 
+function udemyCertificate(id: string) {
+  return { label: "Verify on Udemy", url: `https://www.udemy.com/certificate/${id}/` };
+}
+
 export const credentials: Credential[] = [
+  {
+    title: "NASA Space Apps Challenge 2026",
+    issuer: "NASA Space Apps Challenge",
+    category: "Hackathon participation",
+    certificateRecordDate: "14–15 November 2026",
+    certificateUrl: driveCertificate("1_dON9TfhxiJPPNv70anHUCJKZozRHTMx"),
+    eventUrl: "https://www.spaceappschallenge.org/2026/challenges/interplanetary-survival-guide-martian-map/",
+    distinction: "Galactic Problem Solver",
+    note: "Challenge: Interplanetary Survival Guide: Martian Map.",
+  },
   {
     title: "Multi Modal AI Hackathon",
     issuer: "Indian Institute of Technology (IIT), Mandi",
@@ -616,6 +649,66 @@ export const credentials: Credential[] = [
     category: "Professional certification",
     certificateUrl: driveCertificate("1dZiehoQhDgi49QczP1KiHPH49uCiK-1P"),
     additionalCertificates: [{ label: "Oracle badge", url: driveCertificate("1N4S6F1W6gaVakiK8cMGkEP9ZyHazETt8") }],
+  },
+  {
+    title: "Build Multi Agent AI Systems",
+    issuer: "Newton School of Technology Headstart",
+    category: "Course completion",
+    certificateUrl: driveCertificate("1TUq_kPuFVEUot2kJwBZzhFwVz1Xpi-KS"),
+  },
+  {
+    title: "Build Your Personal AI Assistant",
+    issuer: "Newton School of Technology Headstart",
+    category: "Course completion",
+    certificateUrl: driveCertificate("14pwNiHbw6Kqn9vcKB3atgeNMBrhErTyE"),
+  },
+  {
+    title: "Data Analytics & Visualization: Using Excel and Python",
+    issuer: "Meritshot Academy on Udemy",
+    category: "Course completion",
+    certificateRecordDate: "16 October 2025",
+    certificateUrl: driveCertificate("1zi5HQYXryg_d2pL2JdmTL9DAz4pvJzlO"),
+    additionalCertificates: [udemyCertificate("UC-6d971726-9c1b-4245-8f9e-70b72a8361e1")],
+  },
+  {
+    title: "JavaScript Fundamentals for Beginners",
+    issuer: "Dev Diva on Udemy",
+    category: "Course completion",
+    certificateRecordDate: "12 October 2025",
+    certificateUrl: driveCertificate("19pKSDkcioCVG1ELe_KptsGrfoeURXIlB"),
+    additionalCertificates: [udemyCertificate("UC-3dff2a0b-a19e-4792-b8ef-a9fb11a13dea")],
+  },
+  {
+    title: "Python Development and Python Programming Fundamentals",
+    issuer: "MTF Institute of Management, Technology and Finance on Udemy",
+    category: "Course completion",
+    certificateRecordDate: "12 October 2025",
+    certificateUrl: driveCertificate("1eEgybOuptwz9j2fwOVKSWv0otf5XKgLW"),
+    additionalCertificates: [udemyCertificate("UC-fd2270a4-ddce-44d5-8de5-99e02b0cea4b")],
+  },
+  {
+    title: "CSS — The Complete Guide to CSS for Beginners",
+    issuer: "Sara Academy on Udemy",
+    category: "Course completion",
+    certificateRecordDate: "8 April 2025",
+    certificateUrl: driveCertificate("180zNxGu4fT708fnyZB9s-hfGn1PFeh4D"),
+    additionalCertificates: [udemyCertificate("UC-0bfa48e9-888e-425a-9ef6-f74bedb41fbb")],
+  },
+  {
+    title: "HTML Course for Beginners 2025",
+    issuer: "Shaa Web on Udemy",
+    category: "Course completion",
+    certificateRecordDate: "7 April 2025",
+    certificateUrl: driveCertificate("17kwqe76wl1lbO8RIVnhQSPOjmrSR-DmQ"),
+    additionalCertificates: [udemyCertificate("UC-ac634c28-dac6-4237-b517-1980e7f7d2e5")],
+  },
+  {
+    title: "Mastering HTTP: The Ultimate Guide to Web Communication",
+    issuer: "Dr. Amar Massoud on Udemy",
+    category: "Course completion",
+    certificateRecordDate: "31 March 2025",
+    certificateUrl: driveCertificate("14SjiwbIr8wtMg6sp1flpNn0d-EVpqLJf"),
+    additionalCertificates: [udemyCertificate("UC-3bebe660-c527-4fba-8acb-695cc91faacb")],
   },
 ];
 

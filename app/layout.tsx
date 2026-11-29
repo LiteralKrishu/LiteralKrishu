@@ -4,6 +4,7 @@ import './expedition.css';
 import './festival-motion.css';
 import '@/components/ui/project-art.css';
 import HUDLayout from '@/components/layout/HUDLayout';
+import { displayFont, handFont, monoFont } from '@/components/desk/fonts';
 import {
   LINKEDIN_URL,
   PROFILE_DESCRIPTION,
@@ -57,7 +58,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
-      <body className="antialiased">
+      <body className={`antialiased ${displayFont.variable} ${monoFont.variable} ${handFont.variable}`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

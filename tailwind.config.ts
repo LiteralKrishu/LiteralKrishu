@@ -30,8 +30,8 @@ const config: Config = {
         text: { primary: 'rgb(var(--on-surface) / <alpha-value>)', muted: 'rgb(var(--outline) / <alpha-value>)' },
       },
       fontFamily: {
-        syne: ['Inter', 'Arial', 'sans-serif'],
-        mono: ['SFMono-Regular', 'Cascadia Code', 'Consolas', 'monospace'],
+        syne: ['var(--desk-display)', 'Inter', 'Arial', 'sans-serif'],
+        mono: ['var(--desk-mono)', 'SFMono-Regular', 'Cascadia Code', 'Consolas', 'monospace'],
         sans: ['Inter', 'Arial', 'sans-serif'],
       },
       spacing: {

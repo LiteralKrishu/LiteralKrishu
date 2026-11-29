@@ -1,0 +1,173 @@
+/* Inner pages in the desk theme: sunlit taupe concrete, content printed on paper, ink type.
+   The pages are built on the theme tokens below, so swapping the tokens re-themes them. */
+.desk-page {
+  --background: 180 170 156;
+  --surface: 242 237 228;
+  --surface-container: 235 228 217;
+  --surface-container-low: 229 221 209;
+  --surface-container-lowest: 247 243 236;
+  --surface-container-high: 221 212 199;
+  --surface-container-highest: 209 199 185;
+  --primary: 23 19 16;
+  --on-surface: 33 28 24;
+  --on-surface-variant: 61 52 45;
+  --outline: 74 63 54;
+  --outline-variant: 120 106 92;
+  --accent: 110 36 18;
+  --magenta: 110 36 18;
+  --green: 29 58 41;
+  --error: 150 30 30;
+  --button-bg: 23 19 16;
+  --button-text: 242 237 228;
+  --glass-fill: 242 237 228;
+  --glass-edge: 94 80 69;
+  --glass-opacity: 1;
+  --panel-shadow: 0 1px 1px rgba(40, 30, 20, 0.12), 0 18px 34px -16px rgba(40, 30, 20, 0.55);
+  color-scheme: light;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  color: rgb(var(--on-surface));
+  font-family: var(--body-type);
+}
+html:has(.desk-page), html:has(.desk-page) body { background: #b4aa9c; }
+.desk-page ::selection { background: var(--ink); color: var(--paper); }
+.desk-page :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.desk-skip { position: fixed; top: -100px; left: 16px; z-index: 50; padding: 10px 14px; background: var(--ink); color: var(--paper); }
+.desk-skip:focus { top: 12px; }
+
+/* ---- concrete and leaf shadows ---- */
+.desk-page-bg {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(255, 248, 236, 0.28), transparent 45%),
+    radial-gradient(ellipse at 85% 80%, rgba(60, 45, 32, 0.18), transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #b4aa9c;
+}
+.desk-page-leaves {
+  position: absolute; inset: -12%; background-size: 1100px; background-repeat: repeat;
+  mix-blend-mode: multiply; opacity: 0.32; animation: desk-leaves 38s ease-in-out infinite alternate;
+}
+@keyframes desk-leaves { from { transform: translate3d(-2%, -1%, 0) rotate(-1deg); } to { transform: translate3d(2%, 1.5%, 0) rotate(1deg); } }
+
+/* ---- HUD on inner pages: ink on concrete, with soft scrims so text scrolls under it cleanly ---- */
+.desk-page .desk-hud::before, .desk-page .desk-hud::after { content: ''; position: absolute; left: 0; right: 0; pointer-events: none; }
+.desk-page .desk-hud::before { top: 0; height: 112px; background: linear-gradient(rgba(180, 170, 156, 0.96), rgba(180, 170, 156, 0)); }
+.desk-page .desk-hud::after { bottom: 0; height: 64px; background: linear-gradient(rgba(180, 170, 156, 0), rgba(180, 170, 156, 0.95)); }
+.desk-page .desk-hud > * { z-index: 1; }
+.desk-page .desk-corners i { opacity: 0.55; }
+.desk-page-label {
+  position: absolute; top: var(--gutter); left: 50%; transform: translateX(-50%); margin: 0;
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+/* ---- page frame ---- */
+.desk-page-main { position: relative; max-width: 1240px; min-height: calc(100vh - 220px); margin: 0 auto; padding: 128px clamp(16px, 6vw, 92px) 56px; }
+.desk-page-main > div { padding-inline: 0 !important; }
+.desk-page-main h1 {
+  font-family: var(--display) !important; font-weight: 400 !important; letter-spacing: -0.025em !important;
+  text-transform: none; line-height: 1.02 !important; color: rgb(var(--primary)) !important; text-shadow: none !important;
+}
+.desk-page-main h2, .desk-page-main h3 { text-shadow: none; }
+.desk-page .neon-text-glow { text-shadow: none; }
+.desk-page .eyebrow { font-family: var(--mono); }
+.desk-page header { border-bottom-color: rgba(23, 19, 16, 0.22) !important; }
+
+/* Panels and cards become paper lying on the table. */
+.desk-page .glass-panel, .desk-page .project-card, .desk-page .focus-card {
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-color: rgba(23, 19, 16, 0.08); border-radius: 3px; box-shadow: var(--panel-shadow);
+}
+.desk-page .rounded-lg, .desk-page .rounded-xl, .desk-page .rounded-md { border-radius: 3px; }
+.desk-page .hud-corner { border-color: var(--ink); opacity: 0.6; }
+
+/* Project cards: a polaroid frame around each cover, slightly askew until you reach for it. */
+.desk-page .project-card { padding: 12px 12px 0; background: rgb(var(--surface)); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s; }
+.desk-page .project-card:nth-child(odd) { transform: rotate(-0.6deg); }
+.desk-page .project-card:nth-child(even) { transform: rotate(0.5deg); }
+.desk-page .project-card:hover, .desk-page .project-card:focus-within { transform: translateY(-4px) rotate(0); box-shadow: 0 2px 2px rgba(40, 30, 20, 0.12), 0 28px 44px -18px rgba(40, 30, 20, 0.6); }
+.desk-page .project-visual-link { border-radius: 2px; }
+.desk-page .project-card-body { background: none; }
+.desk-page .project-card h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.035em; font-size: clamp(29px, 3.5vw, 42px); }
+.desk-page .project-status { border-radius: 2px; }
+.desk-page .primary-button { border-radius: 999px; box-shadow: none; }
+.desk-page .primary-button:hover { box-shadow: 0 10px 18px -10px rgba(23, 19, 16, 0.6); }
+.desk-page .live-project-preview { background: rgb(var(--surface)); }
+
+/* Record cards share the paper stock used across the desk. */
+.desk-page .record-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 18px;
+}
+.desk-page .record-card {
+  padding: clamp(20px, 3vw, 32px); border: 1px solid var(--rule); border-top: 4px solid var(--pine);
+  background: var(--stock); box-shadow: var(--card-shadow); border-radius: 1px;
+}
+.record-card h2 { font: 400 clamp(25px, 2.7vw, 34px)/1.1 var(--display); color: var(--pine); text-transform: none; letter-spacing: -.03em; }
+.record-card p { max-width: 58ch; }
+.record-card .font-mono { font-size: 11px; letter-spacing: .045em; }
+.record-card a { text-underline-offset: 4px; text-decoration: underline; }
+.record-card a:focus-visible { outline-offset: 2px; }
+/* Each grid cell carries its piece of the ledge, so shelves wrap with the cards. */
+.desk-page .credential-shelves {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 25px 0;
+}
+.credential-shelves > div { position: relative; min-width: 0; padding: 0 clamp(8px, 1.2vw, 16px) 9px; }
+.credential-shelves > div::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 10px; pointer-events: none;
+  background: linear-gradient(to bottom, #b88b60 0 20%, #735139 22% 62%, #67442c 65% 86%, #4a3224 90%);
+  box-shadow: 0 6px 7px -4px #35291eb3;
+}
+.desk-page .credential-record {
+  height: 100%; display: flex; flex-direction: column; padding: clamp(15px, 2vw, 22px);
+  border-top: 1px solid var(--rule); box-shadow: 1px 3px 5px #432b1b38;
+}
+.credential-mount {
+  display: grid; place-items: center; height: clamp(135px, 16vw, 174px); margin-bottom: 18px;
+  overflow: hidden; background: #e9e3d6; border: 1px solid #c9bdab; box-shadow: inset 0 1px 3px #37291c21;
+}
+.credential-record-scan {
+  width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 7px;
+  transform: scale(.94); filter: saturate(.8);
+}
+.credential-record[data-inspecting] .credential-record-scan { transform: none; filter: none; }
+.credential-body { flex: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .credential-record-scan { transition: transform .18s ease-out, filter .18s ease-out; }
+}
+.desk-sheet .desk-page-main > div { padding-top: 12px; }
+.desk-sheet header h1 { font-size: clamp(36px, 4.8vw, 58px); }
+.desk-sheet header p { font-size: 16px; line-height: 1.55; }
+.desk-page .project-summary { max-width: 58ch; font-size: 16px; line-height: 1.55; }
+/* The terminal stays a dark screen sitting on the desk. */
+.desk-screen {
+  --background: 20 16 13; --surface: 26 21 18; --surface-container: 36 30 25; --surface-container-low: 30 25 21;
+  --primary: 242 237 228; --on-surface: 232 225 214; --on-surface-variant: 196 186 172;
+  --outline: 170 158 144; --outline-variant: 120 106 92; --accent: 238 178 120; --magenta: 238 178 120; --green: 160 205 170;
+  color-scheme: dark;
+}
+
+/* ---- footer ---- */
+.desk-page-footer {
+  position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px 40px; align-items: start;
+  max-width: 1240px; margin: 0 auto; padding: 40px clamp(16px, 6vw, 92px) 96px; border-top: 1px solid rgba(23, 19, 16, 0.22);
+  color: var(--ink);
+}
+.desk-page-footer-mark { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; }
+.desk-page-footer p { grid-column: 1; margin: 0; font-size: 12px; }
+.desk-page-footer ul { grid-column: 2; grid-row: 1 / 3; display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; font-size: 12px; font-weight: 600; }
+.desk-page-footer a { text-decoration: none; }
+.desk-page-footer ul a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(23, 19, 16, 0.4); }
+.desk-page-footer small { grid-column: 1 / -1; margin-top: 18px; font-size: 10px; }
+
+@media (max-width: 760px) {
+  .desk-page-label { display: none; }
+  .desk-page-main { padding-top: 116px; }
+  .desk-page-footer { display: flex; flex-direction: column; }
+  .desk-page .project-card:nth-child(n) { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-page-leaves { animation: none; }
+  .desk-page .project-card { transition: none; }
+}

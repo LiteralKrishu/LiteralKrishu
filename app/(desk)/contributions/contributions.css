@@ -1,0 +1,38 @@
+.contributions { padding-block: 4px 24px; }
+.contributions-header { padding-bottom: 30px; }
+.contributions-kicker {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 18px;
+  color: var(--pine); font: 600 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+}
+.contributions-header h1 { font-size: clamp(40px, 6vw, 76px); }
+.contributions-header h1 span { color: var(--pine); }
+.contributions-intro { max-width: 58ch; margin-top: 20px; font: 400 16px/1.65 var(--body-type); color: var(--soft-ink); }
+.contributions-source {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding-block: 4px;
+  color: var(--pine); font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+}
+.contributions-register {
+  margin-top: 28px; padding: clamp(18px, 3vw, 32px); background: var(--stock);
+  border-top: 5px solid var(--pine); box-shadow: var(--card-shadow);
+}
+.contributions-totals { display: flex; flex-wrap: wrap; gap: 22px 38px; padding-bottom: 18px; }
+.contributions-totals div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.contributions-totals dt { color: var(--soft-ink); font: 500 11px/1.4 var(--mono); }
+.contributions-totals dd { color: var(--pine); font: 400 36px/1 var(--display); }
+.contributions-checked { padding-bottom: 18px; color: var(--soft-ink); font: 400 12px/1.5 var(--body-type); }
+.contributions-list { list-style: none; padding: 0; margin: 0; }
+.contributions-list li { border-top: 1px solid var(--rule); }
+.contribution-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) 78px 18px; gap: 12px; align-items: center; padding: 19px 4px; text-decoration: none; }
+.contribution-number { font: 500 11px/1.4 var(--mono); color: var(--soft-ink); }
+.contribution-title { font: 500 16px/1.45 var(--body-type); color: var(--pine); overflow-wrap: anywhere; }
+.contribution-state { display: flex; align-items: center; gap: 5px; color: var(--pine); font: 600 11px/1.4 var(--body-type); }
+.contribution-state[data-state="closed"] { color: var(--rust); }
+.contribution-arrow { color: var(--rust); }
+.contribution-row:is(:hover,:focus-visible) { background: #eae7d8; }
+@media (max-width: 560px) {
+  .contribution-row { grid-template-columns: 33px minmax(0, 1fr) 18px; gap: 7px 9px; padding-block: 15px; }
+  .contribution-title { font-size: 14px; }
+  .contribution-state { grid-column: 2; grid-row: 2; }
+  .contribution-arrow { grid-column: 3; grid-row: 1; }
+  .contributions-totals { gap: 22px; }
+}

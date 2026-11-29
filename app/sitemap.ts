@@ -3,7 +3,7 @@ import { PROFILE_LAST_REVIEWED, projects, SITE_URL } from '@/app/data/portfolio'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(PROFILE_LAST_REVIEWED);
-  const routes = ['/', '/identity', '/arsenal', '/archive', '/achievements', '/credentials'];
+  const routes = ['/', '/identity', '/arsenal', '/archive', '/contributions', '/achievements', '/credentials'];
 
   return [
     ...routes.map((route, index) => ({
