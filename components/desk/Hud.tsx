@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ArrowDown } from 'lucide-react';
 import { setSound } from './audio';
 import Clock from './Clock';
 import IndexMenu from './IndexMenu';
@@ -77,6 +78,8 @@ export default function Hud() {
   const station = useDesk((d) => d.station);
   const sound = useDesk((d) => d.sound);
   const selected = useDesk((d) => d.selected);
+  const caseOpen = useDesk((d) => d.caseOpen);
+  const next = station + 1; // the cue disappears on the last station
 
   const toggleSound = async () => setDesk({ sound: await setSound(!desk.sound) });
 
@@ -109,6 +112,11 @@ export default function Hud() {
         <IndexMenu />
       </nav>
       <Telemetry />
+      {loaded && !selected && !caseOpen && next < STATIONS.length && (
+        <button type="button" className="desk-scroll-cue" onClick={() => goTo(next)} aria-label={`Scroll down to ${STATIONS[next].label}`}>
+          <span>Scroll down</span><ArrowDown size={16} strokeWidth={1.5} aria-hidden="true" />
+        </button>
+      )}
       <div className="desk-readout">{loaded ? <Clock /> : <Odometer />}</div>
     </div>
   );

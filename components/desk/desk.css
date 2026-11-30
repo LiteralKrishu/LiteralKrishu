@@ -77,7 +77,7 @@
 }
 .desk-scroll-cue:hover { color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
-  .desk-panel[data-active] .desk-scroll-cue svg { animation: desk-scroll-arrow 2s ease-in-out infinite; }
+  .desk-scroll-cue svg { animation: desk-scroll-arrow 2s ease-in-out infinite; }
 }
 @keyframes desk-scroll-arrow { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
 .desk-contributions-note { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 14px; }

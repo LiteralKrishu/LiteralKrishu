@@ -1,7 +1,7 @@
 'use client';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowDown, GitPullRequest, Stamp } from 'lucide-react';
+import { GitPullRequest, Stamp } from 'lucide-react';
 import { achievements, credentials } from '@/app/data/portfolio';
 import { securityContributions } from '@/app/data/contributions';
 import CertificateScan from '@/components/ui/CertificateScan';
@@ -68,9 +68,6 @@ export default function StationPanels({ panel, isHome }: { panel: Panel; isHome:
           <button type="button" className="desk-intro-action desk-hit" onClick={() => goTo(ST.work)}>Browse projects <span aria-hidden="true">→</span></button>
         </div>
         <p className="desk-hint">Pick a photo to open a project, or drag it into the well.</p>
-        <button type="button" className="desk-scroll-cue desk-hit" onClick={() => goTo(ST.work)} aria-label="Scroll down to selected work">
-          <span>Scroll down</span><ArrowDown size={16} strokeWidth={1.5} aria-hidden="true" />
-        </button>
       </section>
 
       <StationCard id="work" title="Selected work" panel={panel} footer={<FileButton route="/archive">All project files</FileButton>}>
